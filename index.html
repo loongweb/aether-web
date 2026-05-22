@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether - 隐私优先的 Layer 1 公链</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #818cf8;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text: #334155;
+            --accent: #22d3ee;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+        }
+        
+        /* Header */
+        header {
+            background: var(--dark);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        
+        /* Features */
+        .features {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Stats */
+        .stats {
+            background: var(--dark);
+            padding: 4rem 2rem;
+            color: white;
+        }
+        
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .stat-item p {
+            color: #94a3b8;
+        }
+        
+        /* Whitepaper */
+        .whitepaper {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .whitepaper-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .whitepaper h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .whitepaper-content h3 {
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+        
+        .whitepaper-content ul {
+            margin-left: 1.5rem;
+        }
+        
+        .whitepaper-content li {
+            margin: 0.5rem 0;
+        }
+        
+        /* Download */
+        .download {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .download h3 {
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 3rem 2rem;
+            color: #94a3b8;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">⚡ Aether<span>Chain</span></a>
+            <ul class="nav-links">
+                <li><a href="#features">特性</a></li>
+                <li><a href="#whitepaper">白皮书</a></li>
+                <li><a href="#community">社区</a></li>
+                <li><a href="https://github.com/ilongben/aether">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h1>Aether</h1>
+        <p>隐私优先的 Layer 1 公链 — DPoS 共识 · Mix-net 隐私通信 · 零知识证明</p>
+        <div class="hero-buttons">
+            <a href="https://github.com/ilongben/aether" class="btn btn-primary">开始使用</a>
+            <a href="#whitepaper" class="btn btn-outline">阅读白皮书</a>
+        </div>
+    </section>
+    
+    <section class="features" id="features">
+        <h2 class="section-title">核心特性</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>DPoS 共识</h3>
+                <p>委托权益证明 + VRF 随机选择，高效、去中心化、安全</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Mix-net 隐私</h3>
+                <p>洋葱加密、多跳路由，确保通信隐私和抗审查</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔑</div>
+                <h3>ZK 地址</h3>
+                <p>零知识证明地址，保护交易隐私，防止双花</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>分布式存储</h3>
+                <p>DHT + IPFS + 文件分片，安全可靠的存储方案</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📜</div>
+                <h3>智能合约</h3>
+                <p>XToken 效用代币 + SICToken 治理代币</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>高性能</h3>
+                <p>5秒出块，支持 100+ TPS，满足日常需求</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>13</h3>
+                <p>Go 源文件</p>
+            </div>
+            <div class="stat-item">
+                <h3>3500+</h3>
+                <p>代码行数</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>测试覆盖</p>
+            </div>
+            <div class="stat-item">
+                <h3>MIT</h3>
+                <p>开源许可证</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="whitepaper" id="whitepaper">
+        <div class="whitepaper-content">
+            <h2>Aether 白皮书</h2>
+            
+            <div class="download">
+                <h3>📄 下载完整白皮书 (PDF)</h3>
+                <a href="/docs/aether-whitepaper.pdf" class="btn btn-primary">下载</a>
+            </div>
+            
+            <h3>1. 项目概述</h3>
+            <p>Aether 是一个隐私优先的 Layer 1 公链，旨在为用户提供安全、私密、高效的区块链体验。项目采用 Go 语言实现，代码开源，采用 MIT 许可证。</p>
+            
+            <h3>2. 共识机制</h3>
+            <p>Aether 采用 DPoS（委托权益证明）共识机制：</p>
+            <ul>
+                <li><strong>验证者：</strong>最多 21 个验证者</li>
+                <li><strong>出块时间：</strong>5 秒</li>
+                <li><strong>VRF 选择：</strong>可验证随机函数确保公平性</li>
+                <li><strong>惩罚机制：</strong>漏块惩罚，维护网络健康</li>
+            </ul>
+            
+            <h3>3. 隐私通信</h3>
+            <p>Mix-net 洋葱网络提供通信隐私：</p>
+            <ul>
+                <li><strong>多层加密：</strong>每跳独立加密</li>
+                <li><strong>随机路由：</strong>VRF 选择中继节点</li>
+                <li><strong>会话管理：</strong>1小时会话有效期</li>
+                <li><strong>虚假流量：</strong>抗流量分析</li>
+            </ul>
+            
+            <h3>4. 零知识证明</h3>
+            <p>ZK 地址系统实现交易隐私：</p>
+            <ul>
+                <li><strong>知识证明：</strong>Schnorr 风格证明</li>
+                <li><strong>范围证明：</strong>验证金额范围</li>
+                <li><strong>成员证明：</strong>Merkle 树验证</li>
+                <li><strong>承诺方案：</strong>隐藏交易金额</li>
+            </ul>
+            
+            <h3>5. 代币经济</h3>
+            <p>双代币模型：</p>
+            <ul>
+                <li><strong>XToken (X)：</strong>效用代币，总供应 10 亿，转账 30% 烧毁</li>
+                <li><strong>SICToken (SIC)：</strong>治理代币，总供应 1 亿，用于质押和投票</li>
+            </ul>
+            
+            <h3>6. 路线图</h3>
+            <ul>
+                <li><strong>v0.1 (PoC)：</strong>核心功能实现 ✅</li>
+                <li><strong>v0.2：</strong>多节点测试网</li>
+                <li><strong>v0.3：</strong>性能优化</li>
+                <li><strong>v1.0：</strong>主网上线</li>
+            </ul>
+            
+            <h3>7. 团队与许可</h3>
+            <p>Aether 由独立开发者 Longer 创建，采用 MIT 开源许可证，欢迎社区贡献。</p>
+        </div>
+    </section>
+    
+    <footer id="community">
+        <div class="footer-content">
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">⚡ AetherChain</h4>
+                <p>隐私优先的 Layer 1 公链</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="https://github.com/ilongben/aether">GitHub</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">Discord</a></li>
+                <li><a href="#">Telegram</a></li>
+            </ul>
+        </div>
+        <p style="text-align: center; margin-top: 2rem;">
+            © 2026 Aether. MIT License.
+        </p>
+    </footer>
+</body>
+</html>
